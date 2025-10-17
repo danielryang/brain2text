@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.phoneme_dataset import PhonemeDataset, collate_phoneme_batch, get_session_mapping
 from src.rnn_model import GRUDecoder
+from src.model import ConformerCTCDecoder
 from src.data_augmentations import gauss_smooth
 
 
@@ -159,25 +160,25 @@ def train_repro(config_path, num_batches=None):
     )
     print(f"Train batches: {len(train_dl)}, Val batches: {len(val_dl)}")
 
-    # 3. Model Initialization (using the already verified model class)
+    # 3. Model Initialization (using Conformer-CTC architecture)
     model_cfg = config['model']
-    model = GRUDecoder(
+    model = ConformerCTCDecoder(
         neural_dim=model_cfg['n_input_features'],
         n_units=model_cfg['n_units'],
         n_days=len(sessions),
         n_classes=dataset_cfg['n_classes'],
         rnn_dropout=model_cfg['rnn_dropout'],
         input_dropout=model_cfg['input_network']['input_layer_dropout'],
-        n_layers=model_cfg['n_layers'],
+        n_layers=model_cfg['n_layers'],  # Will be used as num_blocks for Conformer
         patch_size=model_cfg['patch_size'],
         patch_stride=model_cfg['patch_stride'],
     ).to(device)
-    print(f"Model created with {sum(p.numel() for p in model.parameters())/1e6:.2f}M params.")
+    print(f"Conformer-CTC model created with {sum(p.numel() for p in model.parameters())/1e6:.2f}M params.")
 
-    # 4. Optimizer & Scheduler (exactly as per official implementation)
-    bias_params = [p for name, p in model.named_parameters() if 'gru.bias' in name or 'out.bias' in name]
+    # 4. Optimizer & Scheduler (adapted for Conformer architecture)
+    bias_params = [p for name, p in model.named_parameters() if 'bias' in name and 'day_' not in name]
     day_params = [p for name, p in model.named_parameters() if 'day_' in name]
-    other_params = [p for name, p in model.named_parameters() if 'day_' not in name and 'gru.bias' not in name and 'out.bias' not in name]
+    other_params = [p for name, p in model.named_parameters() if 'bias' not in name and 'day_' not in name]
 
     param_groups = [
         {'params': bias_params, 'weight_decay': 0},
@@ -226,11 +227,8 @@ def train_repro(config_path, num_batches=None):
             # Apply augmentations on GPU - this is the key fix area
             x, x_lens_aug = apply_augmentations_on_gpu(x, x_lens, dataset_cfg['data_transforms'], device)
             
-            # Forward pass
-            logits = model(x, day_idxs)
-            
-            # Calculate output lengths after patching using AUGMENTED lengths
-            out_lens = ((x_lens_aug - model.patch_size) // model.patch_stride + 1).clamp(min=1)
+            # Forward pass (Conformer returns logits and lengths)
+            logits, out_lens = model(x, day_idxs, x_lens_aug)
 
             # Check for invalid CTC lengths
             if torch.any(y_lens > out_lens):
@@ -275,7 +273,8 @@ def train_repro(config_path, num_batches=None):
             with torch.no_grad():
                 for vx, vy, vx_lens, vy_lens, vday_idxs, _, _ in tqdm(val_dl, desc="Validating", leave=False):
                     vx = vx.to(device)
-                    v_logits = model(vx, vday_idxs.to(device))
+                    vx_lens = vx_lens.to(device)
+                    v_logits, _ = model(vx, vday_idxs.to(device), vx_lens)
                     decoded = greedy_ctc_decode(v_logits)
                     per = compute_per(decoded, vy, vy_lens)
                     val_pers.append(per)
