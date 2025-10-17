@@ -1,23 +1,33 @@
+# Python 3.12 Compatible Dependencies
+# Install PyTorch with CUDA first, then run: pip install -r requirements.txt
+# 
+# PyTorch CUDA 12.1 (run this first):
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
 # Core dependencies
-pandas
-numpy
-h5py
-torch
-torchaudio
-scipy
+pandas>=2.0.0
+numpy>=1.24.0,<2.0.0  # NumPy 2.0 has breaking changes
+h5py>=3.8.0
+scipy>=1.10.0
 
 # Tokenization
-sentencepiece
+sentencepiece>=0.1.99
 
 # Metrics
-jiwer
+jiwer>=3.0.0
 
 # Visualization
-matplotlib
-seaborn
+matplotlib>=3.7.0
+seaborn>=0.12.0
 
 # Config management
-pyyaml
+pyyaml>=6.0
 
 # Utilities
-tqdm
+tqdm>=4.65.0
+
+# Optional: Advanced models (install if needed)
+# mamba-ssm>=1.2.0  # Requires CUDA compilation, install separately if using Mamba
+# causal-conv1d>=1.1.0  # Required for mamba-ssm
+# transformers>=4.30.0  # For LLM rescoring
+# accelerate>=0.20.0  # For transformers optimization
