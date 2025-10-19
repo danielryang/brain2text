@@ -36,7 +36,7 @@ def test_imports():
         
         # Advanced models
         from multiscale_model import MultiScaleHierarchicalModel
-        from ensemble import EnsembleModel
+        from ensemble import EnsembleDecoder
         print("✓ Advanced model imports successful")
         
         # Training utilities
@@ -97,9 +97,12 @@ def test_model_initialization():
         )
         print("✓ Multi-Scale initialization successful")
         
-        # Test Ensemble
-        ensemble = EnsembleModel([conformer, mamba])
-        print("✓ Ensemble initialization successful")
+        # Test Ensemble (if mamba available)
+        if MambaDecoder is not None:
+            ensemble = EnsembleDecoder([(conformer, 'cpu'), (mamba, 'cpu')])
+            print("✓ Ensemble initialization successful")
+        else:
+            print("⚠️ Ensemble test skipped - need multiple models")
         
         return True
     except Exception as e:
@@ -141,7 +144,7 @@ def test_forward_passes():
         # Test Multi-Scale
         from multiscale_model import MultiScaleHierarchicalModel
         multiscale = MultiScaleHierarchicalModel(512, 768, 5, 41)
-        logits, out_lens = multiscale(x, day_idxs, x_lens)
+        logits = multiscale(x, day_idxs)
         assert logits.shape[0] == batch_size
         print("✓ Multi-Scale forward pass successful")
         
