@@ -29,5 +29,7 @@ tqdm>=4.65.0
 # Optional: Advanced models (install if needed)
 # mamba-ssm>=1.2.0  # Requires CUDA compilation, install separately if using Mamba
 # causal-conv1d>=1.1.0  # Required for mamba-ssm
-# transformers>=4.30.0  # For LLM rescoring
-# accelerate>=0.20.0  # For transformers optimization
+
+# Language models for LLM rescoring
+transformers>=4.30.0
+accelerate>=0.20.0
