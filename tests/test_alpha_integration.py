@@ -22,11 +22,20 @@ def test_imports():
         # Core models
         from model import ConformerCTCDecoder
         from rnn_model import GRUDecoder
-        from mamba_model import MambaDecoder
+        
+        # Try to import Mamba (optional dependency)
+        try:
+            from mamba_model import MambaDecoder
+            mamba_available = True
+        except ImportError:
+            print("Warning: mamba-ssm not installed. Install with: pip install mamba-ssm causal-conv1d")
+            mamba_available = False
+            MambaDecoder = None
+        
         print("✓ Core model imports successful")
         
         # Advanced models
-        from multiscale_model import MultiScaleDecoder
+        from multiscale_model import MultiScaleHierarchicalModel
         from ensemble import EnsembleModel
         print("✓ Advanced model imports successful")
         
@@ -67,17 +76,20 @@ def test_model_initialization():
         )
         print("✓ Conformer initialization successful")
         
-        # Test Mamba
-        mamba = MambaDecoder(
-            neural_dim=neural_dim,
-            n_units=n_units,
-            n_days=n_days,
-            n_classes=n_classes
-        )
-        print("✓ Mamba initialization successful")
+        # Test Mamba (if available)
+        if MambaDecoder is not None:
+            mamba = MambaDecoder(
+                neural_dim=neural_dim,
+                n_units=n_units,
+                n_days=n_days,
+                n_classes=n_classes
+            )
+            print("✓ Mamba initialization successful")
+        else:
+            print("⚠️ Mamba not available - skipping test")
         
         # Test Multi-Scale
-        multiscale = MultiScaleDecoder(
+        multiscale = MultiScaleHierarchicalModel(
             neural_dim=neural_dim,
             n_units=n_units,
             n_days=n_days,
@@ -116,16 +128,19 @@ def test_forward_passes():
         assert logits.shape[0] == batch_size
         print("✓ Conformer forward pass successful")
         
-        # Test Mamba
-        from mamba_model import MambaDecoder
-        mamba = MambaDecoder(512, 768, 5, 41)
-        logits, out_lens = mamba(x, day_idxs, x_lens)
-        assert logits.shape[0] == batch_size
-        print("✓ Mamba forward pass successful")
+        # Test Mamba (if available)
+        try:
+            from mamba_model import MambaDecoder
+            mamba = MambaDecoder(512, 768, 5, 41)
+            logits, out_lens = mamba(x, day_idxs, x_lens)
+            assert logits.shape[0] == batch_size
+            print("✓ Mamba forward pass successful")
+        except ImportError:
+            print("⚠️ Mamba not available - skipping forward pass test")
         
         # Test Multi-Scale
-        from multiscale_model import MultiScaleDecoder
-        multiscale = MultiScaleDecoder(512, 768, 5, 41)
+        from multiscale_model import MultiScaleHierarchicalModel
+        multiscale = MultiScaleHierarchicalModel(512, 768, 5, 41)
         logits, out_lens = multiscale(x, day_idxs, x_lens)
         assert logits.shape[0] == batch_size
         print("✓ Multi-Scale forward pass successful")
@@ -141,12 +156,16 @@ def test_training_utilities():
     
     try:
         # Test Curriculum Learning
-        from curriculum_learning import CurriculumSampler
-        sampler = CurriculumSampler()
+        from curriculum_learning import CurriculumSampler, DifficultyScorer
         
-        # Mock difficulty scores
+        # Mock dataset and difficulty scores
+        class MockDataset:
+            def __len__(self):
+                return 1000
+        
+        dataset = MockDataset()
         difficulty_scores = np.random.rand(1000)
-        sampler.update_difficulty_scores(difficulty_scores)
+        sampler = CurriculumSampler(dataset, difficulty_scores)
         print("✓ Curriculum sampler initialization successful")
         
         # Test Domain Adaptation
@@ -174,7 +193,7 @@ def test_data_augmentations():
         
         # Test data
         x = torch.randn(4, 500, 512)
-        smoothed = gauss_smooth(x, sigma=1.0)
+        smoothed = gauss_smooth(x, device='cpu', smooth_kernel_std=1.0)
         
         assert smoothed.shape == x.shape
         assert not torch.allclose(x, smoothed)  # Should be different
