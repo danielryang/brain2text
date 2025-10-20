@@ -41,7 +41,7 @@ def test_imports():
         
         # Training utilities
         from curriculum_learning import CurriculumSampler, HardExampleMiner
-        from domain_adaptation import DANNModel, CORALLoss
+        from domain_adaptation import DomainAdversarialLoss, CORAL
         from ssl_pretraining import SSLModel
         print("✓ Training utility imports successful")
         
@@ -68,6 +68,7 @@ def test_model_initialization():
     
     try:
         # Test Conformer
+        from model import ConformerCTCDecoder
         conformer = ConformerCTCDecoder(
             neural_dim=neural_dim,
             n_units=n_units,
@@ -77,7 +78,8 @@ def test_model_initialization():
         print("✓ Conformer initialization successful")
         
         # Test Mamba (if available)
-        if MambaDecoder is not None:
+        try:
+            from mamba_model import MambaDecoder
             mamba = MambaDecoder(
                 neural_dim=neural_dim,
                 n_units=n_units,
@@ -85,10 +87,11 @@ def test_model_initialization():
                 n_classes=n_classes
             )
             print("✓ Mamba initialization successful")
-        else:
+        except ImportError:
             print("⚠️ Mamba not available - skipping test")
         
         # Test Multi-Scale
+        from multiscale_model import MultiScaleHierarchicalModel
         multiscale = MultiScaleHierarchicalModel(
             neural_dim=neural_dim,
             n_units=n_units,
@@ -98,10 +101,13 @@ def test_model_initialization():
         print("✓ Multi-Scale initialization successful")
         
         # Test Ensemble (if mamba available)
-        if MambaDecoder is not None:
+        try:
+            from mamba_model import MambaDecoder
+            mamba = MambaDecoder(neural_dim, n_units, n_days, n_classes)
+            from ensemble import EnsembleDecoder
             ensemble = EnsembleDecoder([(conformer, 'cpu'), (mamba, 'cpu')])
             print("✓ Ensemble initialization successful")
-        else:
+        except ImportError:
             print("⚠️ Ensemble test skipped - need multiple models")
         
         return True
@@ -172,8 +178,8 @@ def test_training_utilities():
         print("✓ Curriculum sampler initialization successful")
         
         # Test Domain Adaptation
-        from domain_adaptation import CORALLoss
-        loss_fn = CORALLoss()
+        from domain_adaptation import CORAL
+        loss_fn = CORAL()
         
         # Mock features
         source_features = torch.randn(32, 768)
