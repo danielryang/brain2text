@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.phoneme_dataset import PhonemeDataset, collate_phoneme_batch, get_session_mapping
 from src.mamba_model import MambaDecoder, MAMBA_AVAILABLE
-from src.data_augmentations import gauss_smooth, apply_advanced_augmentations
+from src.data_augmentations import gauss_smooth
 
 
 def set_seed(s=42):
@@ -87,16 +87,8 @@ def apply_augmentations_on_gpu(features, x_lens, config, device):
             smooth_kernel_size=config['smooth_kernel_size']
         )
     
-    # Advanced augmentations
-    features = apply_advanced_augmentations(
-        inputs=features,
-        device=device,
-        channel_dropout_rate=config.get('channel_dropout_rate', 0.0),
-        temporal_warp_range=config.get('temporal_warp_range', 0.0),
-        use_specaugment=config.get('use_specaugment', False),
-        time_mask_max=config.get('time_mask_max', 15),
-        channel_mask_max=config.get('channel_mask_max', 25)
-    )
+    # Note: Advanced augmentations removed for compatibility
+    # Can be re-added when advanced augmentation features are available
     
     return features, x_lens
 
