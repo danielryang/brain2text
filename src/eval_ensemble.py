@@ -46,7 +46,7 @@ def main():
     dataset_cfg = config['dataset']
     
     val_ds = PhonemeDataset(
-        dataset_cfg['dataset_dir'].replace('../', ''), 'val', session_to_day, augment=False
+        dataset_cfg['dataset_dir'], 'val', session_to_day, augment=False
     )
     val_dl = DataLoader(
         val_ds, batch_size=dataset_cfg['batch_size'], shuffle=False,

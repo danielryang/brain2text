@@ -1,0 +1,129 @@
+# Ensemble Configuration
+# Settings for combining GRU, Conformer, and Mamba models
+
+ensemble:
+  # Model checkpoints (paths will be set after training)
+  checkpoints:
+    gru: "trained_models/gru_baseline/gru_decoder.pt"
+    conformer: "trained_models/conformer_baseline/conformer_decoder.pt"
+    mamba: "trained_models/mamba_baseline/mamba_decoder.pt"
+  
+  # Fusion method: 'average', 'weighted', or 'learned'
+  fusion_method: "weighted"
+  
+  # Initial weights (will be optimized if optimize_weights=true)
+  weights:
+    gru: 0.3
+    conformer: 0.4
+    mamba: 0.3
+  
+  # Weight optimization settings
+  optimize_weights: true
+  optimization_iterations: 50
+  optimization_method: "grid_search"  # or "gradient_descent"
+  
+  # Ensemble evaluation settings
+  evaluation:
+    batch_size: 32
+    num_workers: 4
+    device: "cuda"
+    
+  # Model-specific configurations
+  model_configs:
+    gru:
+      neural_dim: 512
+      n_units: 768
+      n_days: 45
+      n_classes: 41
+      rnn_dropout: 0.1
+      input_dropout: 0.1
+      n_layers: 5
+      patch_size: 14
+      patch_stride: 4
+    
+    conformer:
+      neural_dim: 512
+      n_units: 768
+      n_days: 45
+      n_classes: 41
+      rnn_dropout: 0.1
+      input_dropout: 0.1
+      n_layers: 12
+      patch_size: 14
+      patch_stride: 4
+      nhead: 4  # Conformer-specific
+    
+    mamba:
+      neural_dim: 512
+      n_units: 768
+      n_days: 45
+      n_classes: 41
+      rnn_dropout: 0.1
+      input_dropout: 0.1
+      n_layers: 8
+      patch_size: 14
+      patch_stride: 4
+      d_state: 16  # Mamba-specific
+      d_conv: 4
+      expand: 2
+
+# Dataset configuration (same as training)
+dataset:
+  dataset_dir: ../brain-to-text/data/brain-to-text-25/t15_copyTask_neuralData/hdf5_data_final
+  batch_size: 32
+  n_classes: 41
+  neural_dim: 512
+  
+  # All 45 sessions
+  sessions:
+  - t15.2023.08.11
+  - t15.2023.08.13
+  - t15.2023.08.18
+  - t15.2023.08.20
+  - t15.2023.08.25
+  - t15.2023.08.27
+  - t15.2023.09.01
+  - t15.2023.09.03
+  - t15.2023.09.24
+  - t15.2023.09.29
+  - t15.2023.10.01
+  - t15.2023.10.06
+  - t15.2023.10.08
+  - t15.2023.10.13
+  - t15.2023.10.15
+  - t15.2023.10.20
+  - t15.2023.10.22
+  - t15.2023.11.03
+  - t15.2023.11.04
+  - t15.2023.11.17
+  - t15.2023.11.19
+  - t15.2023.11.26
+  - t15.2023.12.03
+  - t15.2023.12.08
+  - t15.2023.12.10
+  - t15.2023.12.17
+  - t15.2023.12.29
+  - t15.2024.02.25
+  - t15.2024.03.03
+  - t15.2024.03.08
+  - t15.2024.03.15
+  - t15.2024.03.17
+  - t15.2024.04.25
+  - t15.2024.04.28
+  - t15.2024.05.10
+  - t15.2024.06.14
+  - t15.2024.07.19
+  - t15.2024.07.21
+  - t15.2024.07.28
+  - t15.2025.01.10
+  - t15.2025.01.12
+  - t15.2025.03.14
+  - t15.2025.03.16
+  - t15.2025.03.30
+  - t15.2025.04.13
+
+# Performance targets
+targets:
+  single_model_per: 20.0  # Target PER for best single model
+  ensemble_per: 15.0      # Target PER for ensemble
+  improvement: 25.0       # Expected improvement percentage
