@@ -1,19 +1,5 @@
-# Use PyTorch CUDA image with Python 3.12
+# Simple solution: Use PyTorch base image and install Mamba SSM properly
 FROM pytorch/pytorch:2.1.0-cuda12.1-cudnn8-devel
-
-# Install Python 3.12
-RUN apt-get update && apt-get install -y \
-    software-properties-common \
-    && add-apt-repository ppa:deadsnakes/ppa \
-    && apt-get update && apt-get install -y \
-    python3.12 \
-    python3.12-dev \
-    python3.12-distutils \
-    && rm -rf /var/lib/apt/lists/*
-
-# Set Python 3.12 as default
-RUN update-alternatives --install /usr/bin/python python /usr/bin/python3.12 1
-RUN update-alternatives --install /usr/bin/pip pip /usr/bin/pip3 1
 
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
@@ -30,9 +16,12 @@ WORKDIR /workspace
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Install Mamba SSM and dependencies (requires CUDA)
+# Install Mamba SSM and dependencies
 RUN pip install causal-conv1d
-RUN pip install mamba-ssm --no-build-isolation
+RUN pip install mamba-ssm
+
+# Verify Mamba SSM works
+RUN python -c "import mamba_ssm; print('Mamba SSM ready')"
 
 # Copy your project
 COPY . .
