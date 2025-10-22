@@ -1,0 +1,26 @@
+# Pre-commit hooks for brain2text project
+repos:
+  - repo: local
+    hooks:
+      - id: check-dependencies
+        name: Check Dependencies
+        entry: python check_dependencies.py
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit, pre-push]
+        
+      - id: check-imports
+        name: Check Import Robustness
+        entry: python -c "from src.import_utils import dependency_manager; dependency_manager.print_status()"
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
+        
+      - id: python-imports
+        name: Check Python Import Syntax
+        entry: python -m py_compile
+        language: system
+        files: \.py$
+        stages: [pre-commit]

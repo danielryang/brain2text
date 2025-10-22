@@ -49,6 +49,59 @@ The solution was a **principled reset**. We learned that a series of small, inte
 
 ---
 
+## Dependency Management
+
+This project uses a robust dependency management system to handle optional dependencies gracefully.
+
+### Check Dependencies
+
+```bash
+# Check all dependencies and environment
+python check_dependencies.py
+
+# Validate environment setup
+python validate_environment.py
+```
+
+### Required Dependencies
+
+- **Python 3.10+** (recommended: Python 3.12)
+- **PyTorch with CUDA** (for GPU training)
+- **Core packages**: numpy, pandas, h5py, scipy, matplotlib, pyyaml, tqdm
+
+### Optional Dependencies
+
+- **Mamba SSM**: For state-space models (requires CUDA compilation)
+- **Transformers**: For language model rescoring
+- **Docker**: Recommended for Mamba SSM installation
+
+### Installation
+
+```bash
+# Install core dependencies
+pip install -r requirements.txt
+
+# For Mamba SSM (recommended: use Docker)
+docker-compose up -d
+
+# Or install locally (requires CUDA)
+pip install mamba-ssm causal-conv1d
+```
+
+### Docker Environment
+
+The project includes a Docker setup for consistent development:
+
+```bash
+# Build and start container
+docker-compose up -d
+
+# Run training in container
+docker exec -it brain2text-mamba python train_mamba_entry.py --config configs/mamba_config.yaml
+```
+
+---
+
 ##  Competition Game Plan: Path to the Top 3
 
 Now that we have a stable baseline, we can execute our plan to climb the leaderboard. This plan is informed by the [Brain-to-Text Benchmark '24 paper](https://arxiv.org/html/2412.17227v1), which summarizes the winning strategies.
