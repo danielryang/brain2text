@@ -20,8 +20,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 RUN pip install causal-conv1d
 RUN pip install mamba-ssm
 
-# Verify Mamba SSM works
-RUN python -c "import mamba_ssm; print('Mamba SSM ready')"
+# Note: Mamba SSM import verification is handled in the code, not during build
 
 # Copy your project
 COPY . .

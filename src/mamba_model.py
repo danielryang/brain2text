@@ -5,12 +5,16 @@ Uses state-space models for efficient long-range modeling with linear complexity
 import torch
 from torch import nn
 
+from .import_utils import OptionalImport, get_import_error_message
+
+# Check if mamba-ssm is available
 try:
     from mamba_ssm import Mamba
     MAMBA_AVAILABLE = True
-except ImportError:
+except ImportError as e:
     MAMBA_AVAILABLE = False
-    print("Warning: mamba-ssm not installed. Install with: pip install mamba-ssm causal-conv1d")
+    print(f"Warning: Mamba SSM not available: {e}")
+    print("Mamba model will not be available. Use GRU or Conformer instead.")
 
 
 class MambaBlock(nn.Module):
