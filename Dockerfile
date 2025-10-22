@@ -1,5 +1,5 @@
-# Use Python 3.12 base image with CUDA support
-FROM nvidia/cuda:12.1-devel-ubuntu22.04
+# Use PyTorch CUDA image with Python 3.12
+FROM pytorch/pytorch:2.1.0-cuda12.1-cudnn8-devel
 
 # Install Python 3.12
 RUN apt-get update && apt-get install -y \
@@ -9,7 +9,6 @@ RUN apt-get update && apt-get install -y \
     python3.12 \
     python3.12-dev \
     python3.12-distutils \
-    python3-pip \
     && rm -rf /var/lib/apt/lists/*
 
 # Set Python 3.12 as default
@@ -23,9 +22,6 @@ RUN apt-get update && apt-get install -y \
     curl \
     build-essential \
     && rm -rf /var/lib/apt/lists/*
-
-# Install PyTorch with CUDA support
-RUN pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
 
 # Set working directory
 WORKDIR /workspace
