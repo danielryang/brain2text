@@ -3,10 +3,10 @@
 
 model:
   n_input_features: 512
-  n_units: 768  # d_model for Conformer
+  n_units: 512  # Reduced from 768 to save memory
   rnn_dropout: 0.1  # Lower dropout for Conformer (has built-in regularization)
   rnn_trainable: true
-  n_layers: 12  # More layers for Conformer (vs 5 for GRU)
+  n_layers: 8   # Reduced from 12 to save memory
   patch_size: 14
   patch_stride: 4
 
@@ -45,7 +45,7 @@ lr_warmup_steps_day: 2000
 
 beta0: 0.9
 beta1: 0.98  # Slightly different for Conformer
-epsilon: 1e-9  # Standard for transformers
+epsilon: 0.000000001  # Standard for transformers
 weight_decay: 0.01  # Higher weight decay for Conformer
 weight_decay_day: 0.0
 seed: 10
@@ -78,7 +78,7 @@ dataset:
     smooth_kernel_std: 2
 
   neural_dim: 512
-  batch_size: 32  # Smaller batch size for Conformer (more memory intensive)
+  batch_size: 16  # Further reduced batch size for memory
   n_classes: 41
   max_seq_elements: 500
   days_per_batch: 4
@@ -89,7 +89,7 @@ dataset:
   test_percentage: 0.1
   feature_subset: null
 
-  dataset_dir: ../data/hdf5_data_final
+  dataset_dir: /workspace/data/brain-to-text-25/t15_copyTask_neuralData/hdf5_data_final
   bad_trials_dict: null
 
   # All 45 sessions
@@ -186,3 +186,4 @@ dataset:
   - 1
   - 1
   - 1
+

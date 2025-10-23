@@ -42,7 +42,7 @@ def run_training_command(cmd, model_name, config_path):
 def train_gru(config_path, gpu=0):
     """Train GRU model."""
     cmd = [
-        'python', 'src/train_repro.py',
+        'python', 'src/training/train_repro.py',
         '--config', config_path,
         '--gpu', str(gpu)
     ]
@@ -101,7 +101,7 @@ def create_ensemble_summary(results):
     if len(successful_models) >= 2:
         print(f"\nEnsemble ready with {len(successful_models)} models: {', '.join(successful_models)}")
         print("Next steps:")
-        print("1. Run ensemble evaluation: python src/eval_ensemble.py")
+        print("1. Run ensemble evaluation: python src/ensemble/eval_ensemble.py")
         print("2. Optimize ensemble weights")
         print("3. Test ensemble performance on validation set")
     else:
@@ -170,3 +170,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+

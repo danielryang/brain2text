@@ -62,10 +62,10 @@ tail -f train_*_0.out
 
 ## Benefits of GitHub Workflow
 
-✅ No SCP password/2FA every time
-✅ Version control - can rollback if needed
-✅ Easy to update code: just `git pull`
-✅ Data stays in /staging (uploaded once)
+- No SCP password/2FA every time
+- Version control - can rollback if needed
+- Easy to update code: just `git pull`
+- Data stays in /staging (uploaded once)
 
 ## File Sizes
 

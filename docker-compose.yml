@@ -1,0 +1,27 @@
+services:
+  brain2text:
+    build:
+      context: .
+      dockerfile: Dockerfile.ultra-fast
+    container_name: brain2text-mamba
+    volumes:
+      - .:/workspace
+      - ../brain-to-text/data:/workspace/data  # Mount your data directory
+      - ./results:/workspace/results  # Mount results directory
+    environment:
+      - CUDA_VISIBLE_DEVICES=0
+      - PYTHONPATH=/workspace
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    # Fix shared memory issue for PyTorch DataLoader
+    shm_size: 8gb
+    stdin_open: true
+    tty: true
+    command: bash
+
+

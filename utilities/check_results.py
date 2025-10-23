@@ -10,7 +10,7 @@ print("=" * 60)
 ckpt_path = '../runs/baseline_checkpoints/gru_baseline.pt'
 
 if not os.path.exists(ckpt_path):
-    print(f"❌ Checkpoint not found at {ckpt_path}")
+    print(f"Checkpoint not found at {ckpt_path}")
     print("Training may still be running or failed.")
     print("\nRun: python monitor_training.py")
     exit()
@@ -37,5 +37,5 @@ try:
     print("=" * 60)
 
 except Exception as e:
-    print(f"\n❌ Error loading checkpoint: {e}")
+    print(f"\nError loading checkpoint: {e}")
     print("Training may have failed or is still in progress.")

@@ -16,7 +16,7 @@ def main():
     parser = argparse.ArgumentParser(description='Train Conformer baseline for brain-to-text')
     parser.add_argument('--config', type=str, default='configs/conformer_config.yaml',
                        help='Path to configuration file')
-    parser.add_argument('--data_dir', type=str, default='../data/hdf5_data_final',
+    parser.add_argument('--data_dir', type=str, default='../brain-to-text/data/brain-to-text-25/t15_copyTask_neuralData/hdf5_data_final',
                        help='Path to dataset directory')
     parser.add_argument('--output_dir', type=str, default='trained_models/conformer_baseline',
                        help='Output directory for trained model')
@@ -26,6 +26,8 @@ def main():
                        help='Maximum number of training batches')
     parser.add_argument('--gpu', type=str, default='0',
                        help='GPU device to use')
+    parser.add_argument('--resume-from', type=str, default=None,
+                       help='Path to checkpoint to resume from')
     
     args = parser.parse_args()
     
@@ -44,17 +46,16 @@ def main():
     os.environ['CUDA_VISIBLE_DEVICES'] = args.gpu
     
     # Import and run training
-    from src.train_repro import main as train_main
-    
-    # Override config path
-    sys.argv = ['train_conformer.py', '--config', args.config]
+    from src.training.train_repro import train_repro
     
     print("Starting Conformer training...")
     print("Expected improvement: 20-30% PER reduction over GRU baseline")
     print("Target: 30% → 21-24% PER")
     print()
     
-    train_main()
+    # Run training with the Conformer config
+    train_repro(args.config, args.max_batches, args.resume_from)
 
 if __name__ == "__main__":
     main()
+

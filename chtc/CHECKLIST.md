@@ -4,7 +4,7 @@ Use this checklist to make sure you don't miss any steps before submitting your 
 
 ---
 
-## ☑️ Pre-Submission Checklist
+## Pre-Submission Checklist
 
 ### On Your Laptop
 
@@ -79,7 +79,7 @@ Use this checklist to make sure you don't miss any steps before submitting your 
 
 ---
 
-## 📊 Post-Submission Checklist
+## Post-Submission Checklist
 
 ### Immediate (first 5 minutes)
 
@@ -137,7 +137,7 @@ Use this checklist to make sure you don't miss any steps before submitting your 
 
 ---
 
-## ✅ Completion Checklist
+## Completion Checklist
 
 ### When Job Finishes (~8 hours later)
 
@@ -201,7 +201,7 @@ If something goes wrong:
 
 ---
 
-## 📝 Quick Reference
+## Quick Reference
 
 | Command | Purpose |
 |---------|---------|
@@ -216,7 +216,7 @@ If something goes wrong:
 
 ---
 
-## 🎯 Expected Timeline
+## Expected Timeline
 
 | Time | What should be happening |
 |------|--------------------------|
@@ -227,17 +227,17 @@ If something goes wrong:
 | 125 min | First log output: "Step 200/120000" |
 | 8 hours | Training completes |
 | 8h 5min | Results transferred back |
-| 8h 5min | Email notification sent ✅ |
+| 8h 5min | Email notification sent |
 
 ---
 
 **IMPORTANT REMINDERS:**
 
-1. ⚠️ Data MUST go to `/staging/nomatteson/` (not `/home`) - it's 24GB!
-2. ⚠️ Use `transfer.chtc.wisc.edu` for uploading to staging, NOT `ap2001.chtc.wisc.edu`
-3. ⚠️ Test with 500 batches first before running full 8-hour job
-4. ✅ Job will email you when done - check nomatteson@wisc.edu
-5. ✅ CHTC is free - no charge for GPU time!
+1. Data MUST go to `/staging/nomatteson/` (not `/home`) - it's 24GB!
+2. Use `transfer.chtc.wisc.edu` for uploading to staging, NOT `ap2001.chtc.wisc.edu`
+3. Test with 500 batches first before running full 8-hour job
+4. Job will email you when done - check nomatteson@wisc.edu
+5. CHTC is free - no charge for GPU time!
 
 ---
 

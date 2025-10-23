@@ -11,7 +11,7 @@ import yaml
 # Add project root to path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from src.train_mamba import train_mamba
+from src.training.train_mamba import train_mamba
 
 
 def main():
@@ -28,6 +28,8 @@ def main():
                         help='Override max batches from config')
     parser.add_argument('--gpu', type=int, default=0,
                         help='GPU number to use')
+    parser.add_argument('--resume-from', type=str, default=None,
+                        help='Path to checkpoint to resume from')
     
     args = parser.parse_args()
     
@@ -71,8 +73,10 @@ def main():
         print("Running locally - ensure Mamba SSM is installed")
     
     # Start training
-    train_mamba(args.config)
+    train_mamba(args.config, args.max_batches, args.resume_from)
 
 
 if __name__ == "__main__":
     main()
+
+

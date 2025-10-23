@@ -51,7 +51,7 @@ def test_imports():
         
         return True
     except ImportError as e:
-        print(f"❌ Import error: {e}")
+        print(f"Import error: {e}")
         return False
 
 def test_model_initialization():
@@ -88,7 +88,7 @@ def test_model_initialization():
             )
             print("✓ Mamba initialization successful")
         except ImportError:
-            print("⚠️ Mamba not available - skipping test")
+            print("Mamba not available - skipping test")
         
         # Test Multi-Scale
         from multiscale_model import MultiScaleHierarchicalModel
@@ -108,11 +108,11 @@ def test_model_initialization():
             ensemble = EnsembleDecoder([(conformer, 'cpu'), (mamba, 'cpu')])
             print("✓ Ensemble initialization successful")
         except ImportError:
-            print("⚠️ Ensemble test skipped - need multiple models")
+            print("Ensemble test skipped - need multiple models")
         
         return True
     except Exception as e:
-        print(f"❌ Model initialization error: {e}")
+        print(f"Model initialization error: {e}")
         return False
 
 def test_forward_passes():
@@ -145,7 +145,7 @@ def test_forward_passes():
             assert logits.shape[0] == batch_size
             print("✓ Mamba forward pass successful")
         except ImportError:
-            print("⚠️ Mamba not available - skipping forward pass test")
+            print("Mamba not available - skipping forward pass test")
         
         # Test Multi-Scale
         from multiscale_model import MultiScaleHierarchicalModel
@@ -156,7 +156,7 @@ def test_forward_passes():
         
         return True
     except Exception as e:
-        print(f"❌ Forward pass error: {e}")
+        print(f"Forward pass error: {e}")
         return False
 
 def test_training_utilities():
@@ -190,7 +190,7 @@ def test_training_utilities():
         
         return True
     except Exception as e:
-        print(f"❌ Training utility error: {e}")
+        print(f"Training utility error: {e}")
         return False
 
 def test_data_augmentations():
@@ -210,7 +210,7 @@ def test_data_augmentations():
         
         return True
     except Exception as e:
-        print(f"❌ Data augmentation error: {e}")
+        print(f"Data augmentation error: {e}")
         return False
 
 def test_cuda_availability():
@@ -222,7 +222,7 @@ def test_cuda_availability():
         print(f"✓ CUDA memory: {torch.cuda.get_device_properties(0).total_memory / 1e9:.1f} GB")
         return True
     else:
-        print("⚠️ CUDA not available - running on CPU")
+        print("CUDA not available - running on CPU")
         return False
 
 def main():
@@ -248,7 +248,7 @@ def main():
             if test():
                 passed += 1
         except Exception as e:
-            print(f"❌ Test {test.__name__} failed with exception: {e}")
+            print(f"Test {test.__name__} failed with exception: {e}")
     
     print("\n" + "=" * 80)
     print("INTEGRATION TEST SUMMARY")
@@ -257,10 +257,10 @@ def main():
     print(f"Success Rate: {passed/total*100:.1f}%")
     
     if passed == total:
-        print("✅ All integration tests passed! Alpha integration is ready.")
+        print("All integration tests passed! Alpha integration is ready.")
         return True
     else:
-        print("⚠️ Some tests failed - check implementation.")
+        print("Some tests failed - check implementation.")
         return False
 
 if __name__ == "__main__":

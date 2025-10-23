@@ -2,9 +2,9 @@
 
 ## Prerequisites
 
-✅ CHTC account created (nomatteson@wisc.edu)
-✅ Access to `ap2001.chtc.wisc.edu` via SSH
-✅ On UW campus network or VPN
+- CHTC account created (nomatteson@wisc.edu)
+- Access to `ap2001.chtc.wisc.edu` via SSH
+- On UW campus network or VPN
 
 **IMPORTANT**: This data is 24GB, so we MUST use `/staging/nomatteson/` (not `/home`)
 
@@ -83,7 +83,7 @@ scp chtc/train.sub nomatteson@ap2001.chtc.wisc.edu:~/
 
 **B. Transfer data to /staging** (REQUIRED for files > 1GB):
 
-⚠️ **CRITICAL**: Data > 1GB MUST use `transfer.chtc.wisc.edu`, NOT `ap2001.chtc.wisc.edu`
+**CRITICAL**: Data > 1GB MUST use `transfer.chtc.wisc.edu`, NOT `ap2001.chtc.wisc.edu`
 
 ```bash
 scp brain2text_data.tar.gz nomatteson@transfer.chtc.wisc.edu:/staging/nomatteson/
@@ -258,17 +258,17 @@ rm /staging/nomatteson/brain2text_data.tar.gz  # Free up 24GB!
   - Overhead: 2GB
 
 **Available GPU types at CHTC:**
-- 🔥 **NVIDIA A100 80GB** (9 servers, 36 GPUs) - BEST
-- ⚡ **NVIDIA A100 40GB** (2 servers, 8 GPUs) - GREAT
-- ✅ **NVIDIA L40 48GB** (3 servers, 30 GPUs) - GOOD
-- ✅ **NVIDIA V100 16GB** (2 servers, 4 GPUs) - GOOD
-- ❌ **RTX 2080 Ti 11GB** - Too small (won't match)
+- **NVIDIA A100 80GB** (9 servers, 36 GPUs) - BEST
+- **NVIDIA A100 40GB** (2 servers, 8 GPUs) - GREAT
+- **NVIDIA L40 48GB** (3 servers, 30 GPUs) - GOOD
+- **NVIDIA V100 16GB** (2 servers, 4 GPUs) - GOOD
+- **RTX 2080 Ti 11GB** - Too small (won't match)
 
 ---
 
 ## Troubleshooting
 
-### ❌ Job stays IDLE for > 2 hours
+### Job stays IDLE for > 2 hours
 
 **Check what's wrong:**
 ```bash
@@ -283,7 +283,7 @@ condor_q -better-analyze 12345678
 3. **Resource request too high**
    - **Fix:** Reduce `request_memory` from 32GB → 24GB
 
-### ❌ Job goes on HOLD
+### Job goes on HOLD
 
 **Check hold reason:**
 ```bash
@@ -303,7 +303,7 @@ condor_q -hold
 condor_release 12345678
 ```
 
-### ❌ Job runs but fails immediately
+### Job runs but fails immediately
 
 **Check error log:**
 ```bash
@@ -332,7 +332,7 @@ cat train_*.out
 - Data tarball didn't extract correctly
 - **Fix:** Check tarball structure: `tar -tzf brain2text_data.tar.gz | head`
 
-### ❌ Training starts but crashes mid-way
+### Training starts but crashes mid-way
 
 **Check for OOM (Out of Memory):**
 ```bash
@@ -341,7 +341,7 @@ grep -i "memory\|killed\|oom" train_*.err train_*.out
 
 **Fix:** Reduce batch size or model size in config before re-submitting
 
-### ⚠️ GPU not detected
+### GPU not detected
 
 **Verify GPU in output:**
 ```bash
@@ -382,7 +382,7 @@ condor_submit train.sub
 
 **Verify test completes successfully, then run full training.**
 
-### 🚀 Speed Optimizations
+### Speed Optimizations
 
 **Use faster config** (30% speedup):
 - Edit `train.sh` to use `rnn_args_fast.yaml` instead of `rnn_args.yaml`
@@ -394,7 +394,7 @@ condor_submit train.sub
 Requirements = (Target.HasCHTCStaging == true) && (CUDADriverVersion >= 11.0) && (CUDAGlobalMemoryMb >= 15000) && (GPUDeviceName == "A100-SXM4-80GB")
 ```
 
-### 📊 Monitor Training Progress Remotely
+### Monitor Training Progress Remotely
 
 **Set up automatic log sync to your laptop:**
 ```bash
@@ -473,12 +473,12 @@ transfer_input_files = osdf:///chtc/staging/nomatteson/brain2text_data.tar.gz
 ```
 
 **Benefits:**
-- ✅ No need to create/upload code tarball each time
-- ✅ Just push to GitHub and re-submit
-- ✅ Always running latest code
+- No need to create/upload code tarball each time
+- Just push to GitHub and re-submit
+- Always running latest code
 
 **Downside:**
-- ❌ Requires internet on worker node (usually fine)
+- Requires internet on worker node (usually fine)
 
 ---
 
@@ -493,6 +493,6 @@ transfer_input_files = osdf:///chtc/staging/nomatteson/brain2text_data.tar.gz
 
 ---
 
-## CHTC is FREE! 🎉
+## CHTC is FREE!
 
 No charge for compute time. Use as much as you need for research!

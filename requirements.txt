@@ -1,8 +1,16 @@
-# Python 3.12 Compatible Dependencies
+# Python 3.9+ Compatible Dependencies (Python 3.9+ REQUIRED)
 # Install PyTorch with CUDA first, then run: pip install -r requirements.txt
 # 
+# Prerequisites:
+# - Python 3.9+ (scripts will check and fail if older)
+# - Recommended: Python 3.9, 3.10, or 3.11 for best compatibility
+# - Python 3.12 supported but may have build issues
+# - CUDA-capable GPU with CUDA 12.1
+# - Git (for cloning Mamba SSM repositories)
+# - Visual Studio Build Tools (Windows) or gcc (Linux/Mac)
+#
 # PyTorch CUDA 12.1 (run this first):
-# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+# pip install torch==2.1.0 torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
 
 # Core dependencies
 pandas>=2.0.0
@@ -27,8 +35,15 @@ pyyaml>=6.0
 tqdm>=4.65.0
 
 # Language models for LLM rescoring
-transformers>=4.30.0
+transformers==4.20.0  # Compatible with PyTorch 2.1.0
 accelerate>=0.20.0
 
-# Note: Mamba SSM and causal-conv1d are installed in Dockerfile
-# They require CUDA compilation and are handled separately
+# Build dependencies for Mamba SSM
+ninja>=1.10.0
+packaging>=21.0
+wheel>=0.40.0
+setuptools>=65.0.0
+
+# Mamba SSM dependencies (these will be installed from source)
+# Note: mamba-ssm and causal-conv1d require manual installation from GitHub
+# See install_mamba_manual.py for the manual steps
