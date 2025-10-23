@@ -6,7 +6,7 @@ This guide covers training StateSpaceModel and Conformer models for brain-to-tex
 
 ### **StateSpaceModel** (Linear Complexity)
 ```bash
-python train_mamba_entry.py --config configs/mamba_config.yaml
+python train_statespace_entry.py --config configs/statespace_config.yaml
 ```
 - **Performance**: ~22-25% PER | **Time**: 6-8 hours
 
@@ -18,7 +18,7 @@ python train_conformer.py --config configs/conformer_config.yaml
 
 ### **Ensemble** (All Models)
 ```bash
-python train_ensemble.py --models gru conformer mamba
+python train_ensemble.py --models gru conformer statespace
 ```
 - **Performance**: ~20-22% PER | **Time**: 20-25 hours
 
@@ -47,17 +47,17 @@ StateSpaceModel uses efficient state-space modeling for long-range sequence proc
 ### **Training StateSpaceModel**
 ```bash
 # Train StateSpaceModel
-python train_mamba_entry.py --config configs/mamba_config.yaml
+python train_statespace_entry.py --config configs/statespace_config.yaml
 
 # With custom parameters
-python train_mamba_entry.py \
+python train_statespace_entry.py \
   --config configs/mamba_config.yaml \
   --max-batches 50000 \
   --batch-size 16
 ```
 
 ### **StateSpaceModel Configuration**
-Key parameters in `configs/mamba_config.yaml`:
+Key parameters in `configs/statespace_config.yaml`:
 ```yaml
 model:
   n_layers: 8              # Number of state-space layers
@@ -138,10 +138,10 @@ training:
 ### **Train All Models**
 ```bash
 # Train ensemble (GRU + Conformer + StateSpaceModel)
-python train_ensemble.py --models gru conformer mamba
+python train_ensemble.py --models gru conformer statespace
 
 # Train specific models
-python train_ensemble.py --models conformer mamba
+python train_ensemble.py --models conformer statespace
 ```
 
 ### **Ensemble Configuration**
@@ -151,12 +151,12 @@ ensemble:
   checkpoints:
     gru: trained_models/gru/checkpoint_step_120000.pt
     conformer: trained_models/conformer/checkpoint_step_120000.pt
-    mamba: trained_models/mamba/checkpoint_step_120000.pt
+    statespace: trained_models/statespace/checkpoint_step_120000.pt
   
   model_configs:
     gru: {...}
     conformer: {...}
-    mamba: {...}
+    statespace: {...}
 ```
 
 ## **Training Monitoring**
@@ -173,9 +173,9 @@ nvidia-smi
 ### **Resume Training**
 ```bash
 # Resume StateSpaceModel training from checkpoint
-python train_mamba_entry.py \
-  --config configs/mamba_config.yaml \
-  --resume-from trained_models/mamba/checkpoint_step_50000.pt
+python train_statespace_entry.py \
+  --config configs/statespace_config.yaml \
+  --resume-from trained_models/statespace/checkpoint_step_50000.pt
 
 # Resume Conformer training from checkpoint
 python train_conformer.py \
@@ -242,11 +242,11 @@ python -c "import torch; print(f'CUDA available: {torch.cuda.is_available()}, Ve
 ### **Custom Training**
 ```python
 # Custom training script
-from src.training.train_mamba import train_mamba
+from src.training.train_statespace import train_statespace
 from src.training.train_repro import train_repro
 
 # Train with custom parameters
-train_mamba('configs/mamba_config.yaml', max_batches=50000)
+train_statespace('configs/statespace_config.yaml', max_batches=50000)
 train_repro('configs/conformer_config.yaml', max_batches=50000)
 ```
 
@@ -256,7 +256,7 @@ train_repro('configs/conformer_config.yaml', max_batches=50000)
 python src/ensemble/eval_ensemble.py \
   --gru-checkpoint trained_models/gru/checkpoint_step_120000.pt \
   --conformer-checkpoint trained_models/conformer/checkpoint_step_120000.pt \
-  --mamba-checkpoint trained_models/mamba/checkpoint_step_120000.pt
+  --statespace-checkpoint trained_models/statespace/checkpoint_step_120000.pt
 ```
 
 ## **Best Practices**
@@ -290,10 +290,10 @@ python src/ensemble/eval_ensemble.py \
 
 ## **Related Files**
 
-- `configs/mamba_config.yaml` - StateSpaceModel training configuration
+- `configs/statespace_config.yaml` - StateSpaceModel training configuration
 - `configs/conformer_config.yaml` - Conformer training configuration
 - `configs/ensemble_config.yaml` - Ensemble configuration
-- `train_mamba_entry.py` - StateSpaceModel training entry point
+- `train_statespace_entry.py` - StateSpaceModel training entry point
 - `train_conformer.py` - Conformer training entry point
 - `train_ensemble.py` - Ensemble training orchestrator
 

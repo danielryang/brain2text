@@ -10,7 +10,7 @@ This repository implements ensemble training for brain-to-text decoding using St
 
 ### Train StateSpaceModel (Linear Complexity)
 ```bash
-python train_mamba_entry.py --config configs/mamba_config.yaml
+python train_statespace_entry.py --config configs/statespace_config.yaml
 ```
 - **Performance**: ~22-25% PER | **Time**: 6-8 hours
 
@@ -22,7 +22,7 @@ python train_conformer.py --config configs/conformer_config.yaml
 
 ### Train Ensemble (All Models)
 ```bash
-python train_ensemble.py --models gru conformer mamba
+python train_ensemble.py --models gru conformer statespace
 ```
 - **Performance**: ~20-22% PER | **Time**: 20-25 hours
 
@@ -74,12 +74,12 @@ python -c "import torch; print(f'CUDA available: {torch.cuda.is_available()}')"
 brain2text/
 ├── src/
 │   ├── models/           # Model architectures
-│   │   ├── mamba_alternative.py    # StateSpaceModel implementation
-│   │   ├── mamba_model.py         # Mamba model wrapper
+│   │   ├── statespace_model.py    # StateSpaceModel implementation
+│   │   ├── statespace_wrapper.py # StateSpaceModel wrapper
 │   │   └── model.py               # Base model classes
 │   ├── training/        # Training scripts
 │   │   ├── train.py              # Main training logic
-│   │   ├── train_mamba.py        # StateSpaceModel training
+│   │   ├── train_statespace.py   # StateSpaceModel training
 │   │   └── train_repro.py        # Conformer training
 │   ├── ensemble/         # Ensemble training
 │   │   ├── ensemble.py           # Ensemble model
@@ -88,10 +88,10 @@ brain2text/
 │       ├── eval.py               # Model evaluation
 │       └── inference.py           # Inference pipeline
 ├── configs/              # Configuration files
-│   ├── mamba_config.yaml         # StateSpaceModel config
+│   ├── statespace_config.yaml    # StateSpaceModel config
 │   ├── conformer_config.yaml     # Conformer config
 │   └── ensemble_config.yaml      # Ensemble config
-├── train_mamba_entry.py  # StateSpaceModel training entry
+├── train_statespace_entry.py  # StateSpaceModel training entry
 ├── train_conformer.py     # Conformer training entry
 ├── train_ensemble.py      # Ensemble training entry
 └── TRAINING_GUIDE.md      # Comprehensive training guide
@@ -106,13 +106,13 @@ For detailed training instructions, see [TRAINING_GUIDE.md](TRAINING_GUIDE.md).
 ### Quick Commands
 ```bash
 # StateSpaceModel training
-python train_mamba_entry.py --config configs/mamba_config.yaml
+python train_statespace_entry.py --config configs/statespace_config.yaml
 
 # Conformer training  
 python train_conformer.py --config configs/conformer_config.yaml
 
 # Ensemble training
-python train_ensemble.py --models gru conformer mamba
+python train_ensemble.py --models gru conformer statespace
 ```
 
 ### Performance Expectations
